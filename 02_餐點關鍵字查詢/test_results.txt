@@ -1,0 +1,55 @@
+店家與招牌餐點查詢｜餐點關鍵字查詢測試紀錄
+執行日期 2026-12-06（臺灣時間）
+執行環境 Windows，Python 3.11.9
+
+一、自動測試
+$ python -B -X utf8 -m unittest -v test_prototype
+test_cli_accepts_interactive_keyword_and_reports_no_match (test_prototype.CsvAndCliTests.test_cli_accepts_interactive_keyword_and_reports_no_match) ... ok
+test_cli_prints_dish_and_store_for_positional_keyword (test_prototype.CsvAndCliTests.test_cli_prints_dish_and_store_for_positional_keyword) ... ok
+test_cli_rejects_blank_keyword_before_reading_data (test_prototype.CsvAndCliTests.test_cli_rejects_blank_keyword_before_reading_data) ... ok
+test_cli_reports_invalid_csv (test_prototype.CsvAndCliTests.test_cli_reports_invalid_csv) ... ok
+test_cli_reports_invalid_utf8 (test_prototype.CsvAndCliTests.test_cli_reports_invalid_utf8) ... ok
+test_cli_reports_missing_data (test_prototype.CsvAndCliTests.test_cli_reports_missing_data) ... ok
+test_csv_reads_bom_and_quoted_names_and_trims_unneeded_spaces (test_prototype.CsvAndCliTests.test_csv_reads_bom_and_quoted_names_and_trims_unneeded_spaces) ... ok
+test_csv_rejects_empty_fields_and_extra_cells (test_prototype.CsvAndCliTests.test_csv_rejects_empty_fields_and_extra_cells) ... ok
+test_csv_rejects_missing_or_duplicate_required_columns (test_prototype.CsvAndCliTests.test_csv_rejects_missing_or_duplicate_required_columns) ... ok
+test_header_only_csv_loads_as_empty_list (test_prototype.CsvAndCliTests.test_header_only_csv_loads_as_empty_list) ... ok
+test_empty_or_whitespace_keyword_is_rejected (test_prototype.SearchTests.test_empty_or_whitespace_keyword_is_rejected) ... ok
+test_partial_keyword_matches_multiple_dishes_in_source_order (test_prototype.SearchTests.test_partial_keyword_matches_multiple_dishes_in_source_order) ... ok
+test_store_name_alone_is_not_a_match (test_prototype.SearchTests.test_store_name_alone_is_not_a_match) ... ok
+test_unmatched_keyword_returns_empty_list (test_prototype.SearchTests.test_unmatched_keyword_returns_empty_list) ... ok
+test_width_case_and_surrounding_whitespace_are_normalized (test_prototype.SearchTests.test_width_case_and_surrounding_whitespace_are_normalized) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.006s
+
+OK
+結束碼 0
+
+二、命令列試跑（隨附 sample_data.csv）
+
+命中多筆，從上一層目錄執行
+$ python -X utf8 '.\02_餐點關鍵字查詢\prototype.py' 雞腿
+找到 3 筆餐點：
+學生餐廳｜滷雞腿飯
+校外便當店｜香酥雞腿便當
+義大利麵餐廳｜ＢＢＱ 雞腿義大利麵
+結束碼 0｜通過
+
+英文大小寫與全半形
+$ python -X utf8 prototype.py bbq
+找到 1 筆餐點：
+義大利麵餐廳｜ＢＢＱ 雞腿義大利麵
+結束碼 0｜通過
+
+互動輸入，查無結果
+$ python -X utf8 prototype.py
+輸入 草莓蛋糕
+請輸入餐點關鍵字：查無符合的餐點。
+結束碼 0｜通過
+
+空白輸入
+$ python -X utf8 prototype.py '　'
+標準錯誤輸出
+請輸入餐點關鍵字，不能留白。
+結束碼 2｜通過

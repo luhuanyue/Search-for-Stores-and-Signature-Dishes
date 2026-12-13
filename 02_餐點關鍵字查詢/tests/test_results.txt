@@ -1,0 +1,309 @@
+第 14 週四資料夾重整後｜測試紀錄
+2026-12-13（臺灣時間）｜Windows｜Python 3.11.9
+
+$ python -B -X utf8 -m unittest -v tests.test_prototype
+test_cli_accepts_interactive_keyword_and_reports_no_match (tests.test_prototype.CsvAndCliTests.test_cli_accepts_interactive_keyword_and_reports_no_match) ... ok
+test_cli_prints_dish_and_store_for_positional_keyword (tests.test_prototype.CsvAndCliTests.test_cli_prints_dish_and_store_for_positional_keyword) ... ok
+test_cli_rejects_blank_keyword_before_reading_data (tests.test_prototype.CsvAndCliTests.test_cli_rejects_blank_keyword_before_reading_data) ... ok
+test_cli_reports_invalid_csv (tests.test_prototype.CsvAndCliTests.test_cli_reports_invalid_csv) ... ok
+test_cli_reports_invalid_utf8 (tests.test_prototype.CsvAndCliTests.test_cli_reports_invalid_utf8) ... ok
+test_cli_reports_missing_data (tests.test_prototype.CsvAndCliTests.test_cli_reports_missing_data) ... ok
+test_csv_reads_bom_and_quoted_names_and_trims_unneeded_spaces (tests.test_prototype.CsvAndCliTests.test_csv_reads_bom_and_quoted_names_and_trims_unneeded_spaces) ... ok
+test_csv_rejects_empty_fields_and_extra_cells (tests.test_prototype.CsvAndCliTests.test_csv_rejects_empty_fields_and_extra_cells) ... ok
+test_csv_rejects_missing_or_duplicate_required_columns (tests.test_prototype.CsvAndCliTests.test_csv_rejects_missing_or_duplicate_required_columns) ... ok
+test_header_only_csv_loads_as_empty_list (tests.test_prototype.CsvAndCliTests.test_header_only_csv_loads_as_empty_list) ... ok
+test_empty_or_whitespace_keyword_is_rejected (tests.test_prototype.SearchTests.test_empty_or_whitespace_keyword_is_rejected) ... ok
+test_partial_keyword_matches_multiple_dishes_in_source_order (tests.test_prototype.SearchTests.test_partial_keyword_matches_multiple_dishes_in_source_order) ... ok
+test_store_name_alone_is_not_a_match (tests.test_prototype.SearchTests.test_store_name_alone_is_not_a_match) ... ok
+test_unmatched_keyword_returns_empty_list (tests.test_prototype.SearchTests.test_unmatched_keyword_returns_empty_list) ... ok
+test_width_case_and_surrounding_whitespace_are_normalized (tests.test_prototype.SearchTests.test_width_case_and_surrounding_whitespace_are_normalized) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.985s
+
+OK
+結束碼 0
+
+$ python -B -X utf8 -m unittest -v tests.test_core_v02
+test_tc11_default_file_lists_three_matches_in_source_order (tests.test_core_v02.CliTests.test_tc11_default_file_lists_three_matches_in_source_order) ... ok
+test_tc12_reads_interactive_keyword_and_reports_no_match (tests.test_core_v02.CliTests.test_tc12_reads_interactive_keyword_and_reports_no_match) ... ok
+test_tc13_validates_blank_keyword_before_opening_missing_file (tests.test_core_v02.CliTests.test_tc13_validates_blank_keyword_before_opening_missing_file) ... ok
+test_tc14_treats_interactive_eof_as_blank (tests.test_core_v02.CliTests.test_tc14_treats_interactive_eof_as_blank) ... ok
+test_tc15_reports_missing_file (tests.test_core_v02.CliTests.test_tc15_reports_missing_file) ... ok
+test_tc16_reports_missing_csv_header_column (tests.test_core_v02.CliTests.test_tc16_reports_missing_csv_header_column) ... ok
+test_tc17_reports_invalid_utf8 (tests.test_core_v02.CliTests.test_tc17_reports_invalid_utf8) ... ok
+test_tc18_reports_unreadable_path (tests.test_core_v02.CliTests.test_tc18_reports_unreadable_path) ... ok
+test_tc19_accepts_custom_csv_path_and_displays_source_text (tests.test_core_v02.CliTests.test_tc19_accepts_custom_csv_path_and_displays_source_text) ... ok
+test_tc06_reads_bom_quoted_names_and_reordered_columns (tests.test_core_v02.CsvLoadTests.test_tc06_reads_bom_quoted_names_and_reordered_columns) ... ok
+test_tc07_loads_header_only_file_as_empty_list (tests.test_core_v02.CsvLoadTests.test_tc07_loads_header_only_file_as_empty_list) ... ok
+test_tc08_rejects_missing_or_repeated_required_headers (tests.test_core_v02.CsvLoadTests.test_tc08_rejects_missing_or_repeated_required_headers) ... ok
+test_tc09_rejects_wrong_row_width_and_blank_required_fields (tests.test_core_v02.CsvLoadTests.test_tc09_rejects_wrong_row_width_and_blank_required_fields) ... ok
+test_tc10_reports_malformed_csv_quotes (tests.test_core_v02.CsvLoadTests.test_tc10_reports_malformed_csv_quotes) ... ok
+test_tc01_preserves_order_and_duplicates (tests.test_core_v02.SearchTests.test_tc01_preserves_order_and_duplicates) ... ok
+test_tc02_normalizes_both_inputs_and_preserves_display_text (tests.test_core_v02.SearchTests.test_tc02_normalizes_both_inputs_and_preserves_display_text) ... ok
+test_tc03_matches_contiguous_text_in_dish_name_only (tests.test_core_v02.SearchTests.test_tc03_matches_contiguous_text_in_dish_name_only) ... ok
+test_tc04_searches_empty_dataset (tests.test_core_v02.SearchTests.test_tc04_searches_empty_dataset) ... ok
+test_tc05_rejects_blank_keyword_with_or_without_data (tests.test_core_v02.SearchTests.test_tc05_rejects_blank_keyword_with_or_without_data) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.627s
+
+OK
+結束碼 0
+
+$ python -B -X utf8 -m unittest discover -s tests -v
+test_tc11_default_file_lists_three_matches_in_source_order (test_core_v02.CliTests.test_tc11_default_file_lists_three_matches_in_source_order) ... ok
+test_tc12_reads_interactive_keyword_and_reports_no_match (test_core_v02.CliTests.test_tc12_reads_interactive_keyword_and_reports_no_match) ... ok
+test_tc13_validates_blank_keyword_before_opening_missing_file (test_core_v02.CliTests.test_tc13_validates_blank_keyword_before_opening_missing_file) ... ok
+test_tc14_treats_interactive_eof_as_blank (test_core_v02.CliTests.test_tc14_treats_interactive_eof_as_blank) ... ok
+test_tc15_reports_missing_file (test_core_v02.CliTests.test_tc15_reports_missing_file) ... ok
+test_tc16_reports_missing_csv_header_column (test_core_v02.CliTests.test_tc16_reports_missing_csv_header_column) ... ok
+test_tc17_reports_invalid_utf8 (test_core_v02.CliTests.test_tc17_reports_invalid_utf8) ... ok
+test_tc18_reports_unreadable_path (test_core_v02.CliTests.test_tc18_reports_unreadable_path) ... ok
+test_tc19_accepts_custom_csv_path_and_displays_source_text (test_core_v02.CliTests.test_tc19_accepts_custom_csv_path_and_displays_source_text) ... ok
+test_tc06_reads_bom_quoted_names_and_reordered_columns (test_core_v02.CsvLoadTests.test_tc06_reads_bom_quoted_names_and_reordered_columns) ... ok
+test_tc07_loads_header_only_file_as_empty_list (test_core_v02.CsvLoadTests.test_tc07_loads_header_only_file_as_empty_list) ... ok
+test_tc08_rejects_missing_or_repeated_required_headers (test_core_v02.CsvLoadTests.test_tc08_rejects_missing_or_repeated_required_headers) ... ok
+test_tc09_rejects_wrong_row_width_and_blank_required_fields (test_core_v02.CsvLoadTests.test_tc09_rejects_wrong_row_width_and_blank_required_fields) ... ok
+test_tc10_reports_malformed_csv_quotes (test_core_v02.CsvLoadTests.test_tc10_reports_malformed_csv_quotes) ... ok
+test_tc01_preserves_order_and_duplicates (test_core_v02.SearchTests.test_tc01_preserves_order_and_duplicates) ... ok
+test_tc02_normalizes_both_inputs_and_preserves_display_text (test_core_v02.SearchTests.test_tc02_normalizes_both_inputs_and_preserves_display_text) ... ok
+test_tc03_matches_contiguous_text_in_dish_name_only (test_core_v02.SearchTests.test_tc03_matches_contiguous_text_in_dish_name_only) ... ok
+test_tc04_searches_empty_dataset (test_core_v02.SearchTests.test_tc04_searches_empty_dataset) ... ok
+test_tc05_rejects_blank_keyword_with_or_without_data (test_core_v02.SearchTests.test_tc05_rejects_blank_keyword_with_or_without_data) ... ok
+test_cli_accepts_interactive_keyword_and_reports_no_match (test_prototype.CsvAndCliTests.test_cli_accepts_interactive_keyword_and_reports_no_match) ... ok
+test_cli_prints_dish_and_store_for_positional_keyword (test_prototype.CsvAndCliTests.test_cli_prints_dish_and_store_for_positional_keyword) ... ok
+test_cli_rejects_blank_keyword_before_reading_data (test_prototype.CsvAndCliTests.test_cli_rejects_blank_keyword_before_reading_data) ... ok
+test_cli_reports_invalid_csv (test_prototype.CsvAndCliTests.test_cli_reports_invalid_csv) ... ok
+test_cli_reports_invalid_utf8 (test_prototype.CsvAndCliTests.test_cli_reports_invalid_utf8) ... ok
+test_cli_reports_missing_data (test_prototype.CsvAndCliTests.test_cli_reports_missing_data) ... ok
+test_csv_reads_bom_and_quoted_names_and_trims_unneeded_spaces (test_prototype.CsvAndCliTests.test_csv_reads_bom_and_quoted_names_and_trims_unneeded_spaces) ... ok
+test_csv_rejects_empty_fields_and_extra_cells (test_prototype.CsvAndCliTests.test_csv_rejects_empty_fields_and_extra_cells) ... ok
+test_csv_rejects_missing_or_duplicate_required_columns (test_prototype.CsvAndCliTests.test_csv_rejects_missing_or_duplicate_required_columns) ... ok
+test_header_only_csv_loads_as_empty_list (test_prototype.CsvAndCliTests.test_header_only_csv_loads_as_empty_list) ... ok
+test_empty_or_whitespace_keyword_is_rejected (test_prototype.SearchTests.test_empty_or_whitespace_keyword_is_rejected) ... ok
+test_partial_keyword_matches_multiple_dishes_in_source_order (test_prototype.SearchTests.test_partial_keyword_matches_multiple_dishes_in_source_order) ... ok
+test_store_name_alone_is_not_a_match (test_prototype.SearchTests.test_store_name_alone_is_not_a_match) ... ok
+test_unmatched_keyword_returns_empty_list (test_prototype.SearchTests.test_unmatched_keyword_returns_empty_list) ... ok
+test_width_case_and_surrounding_whitespace_are_normalized (test_prototype.SearchTests.test_width_case_and_surrounding_whitespace_are_normalized) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 2.484s
+
+OK
+結束碼 0
+
+$ python -B -X utf8 prototype_v01/prototype.py 雞腿
+找到 3 筆餐點：
+學生餐廳｜滷雞腿飯
+校外便當店｜香酥雞腿便當
+義大利麵餐廳｜ＢＢＱ 雞腿義大利麵
+結束碼 0
+
+$ python -B -X utf8 -m core_v02 雞腿
+找到 3 筆餐點：
+學生餐廳｜滷雞腿飯
+校外便當店｜香酥雞腿便當
+義大利麵餐廳｜ＢＢＱ 雞腿義大利麵
+結束碼 0
+
+$ python -B -X utf8 -m core_v02 --data ../stores_and_dishes.csv 雞腿
+找到 3 筆餐點：
+虎尾阿嬤便當｜招牌酥炸雞腿飯
+老街排骨大王｜古早味滷雞腿便當
+池上木片便當｜香酥大雞腿飯
+結束碼 0
+
+互動輸入：草莓蛋糕
+$ python -B -X utf8 -m core_v02
+請輸入餐點關鍵字：查無符合的餐點。
+結束碼 0
+
+附錄｜重整前的完整紀錄
+
+店家與招牌餐點查詢｜第 14 週測試紀錄
+執行日期 2026-12-13（臺灣時間）
+執行環境 Windows，Python 3.11.9
+
+一、V0.1 原型測試
+$ python -B -X utf8 -m unittest -v test_prototype
+
+test_cli_accepts_interactive_keyword_and_reports_no_match (test_prototype.CsvAndCliTests.test_cli_accepts_interactive_keyword_and_reports_no_match) ... ok
+test_cli_prints_dish_and_store_for_positional_keyword (test_prototype.CsvAndCliTests.test_cli_prints_dish_and_store_for_positional_keyword) ... ok
+test_cli_rejects_blank_keyword_before_reading_data (test_prototype.CsvAndCliTests.test_cli_rejects_blank_keyword_before_reading_data) ... ok
+test_cli_reports_invalid_csv (test_prototype.CsvAndCliTests.test_cli_reports_invalid_csv) ... ok
+test_cli_reports_invalid_utf8 (test_prototype.CsvAndCliTests.test_cli_reports_invalid_utf8) ... ok
+test_cli_reports_missing_data (test_prototype.CsvAndCliTests.test_cli_reports_missing_data) ... ok
+test_csv_reads_bom_and_quoted_names_and_trims_unneeded_spaces (test_prototype.CsvAndCliTests.test_csv_reads_bom_and_quoted_names_and_trims_unneeded_spaces) ... ok
+test_csv_rejects_empty_fields_and_extra_cells (test_prototype.CsvAndCliTests.test_csv_rejects_empty_fields_and_extra_cells) ... ok
+test_csv_rejects_missing_or_duplicate_required_columns (test_prototype.CsvAndCliTests.test_csv_rejects_missing_or_duplicate_required_columns) ... ok
+test_header_only_csv_loads_as_empty_list (test_prototype.CsvAndCliTests.test_header_only_csv_loads_as_empty_list) ... ok
+test_empty_or_whitespace_keyword_is_rejected (test_prototype.SearchTests.test_empty_or_whitespace_keyword_is_rejected) ... ok
+test_partial_keyword_matches_multiple_dishes_in_source_order (test_prototype.SearchTests.test_partial_keyword_matches_multiple_dishes_in_source_order) ... ok
+test_store_name_alone_is_not_a_match (test_prototype.SearchTests.test_store_name_alone_is_not_a_match) ... ok
+test_unmatched_keyword_returns_empty_list (test_prototype.SearchTests.test_unmatched_keyword_returns_empty_list) ... ok
+test_width_case_and_surrounding_whitespace_are_normalized (test_prototype.SearchTests.test_width_case_and_surrounding_whitespace_are_normalized) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.909s
+
+OK
+結束碼 0
+
+二、V0.2 與 V0.1 完整測試
+$ python -B -X utf8 -m unittest discover -v
+
+test_tc11_default_file_lists_three_matches_in_source_order (test_core_v02.CliTests.test_tc11_default_file_lists_three_matches_in_source_order) ... ok
+test_tc12_reads_interactive_keyword_and_reports_no_match (test_core_v02.CliTests.test_tc12_reads_interactive_keyword_and_reports_no_match) ... ok
+test_tc13_validates_blank_keyword_before_opening_missing_file (test_core_v02.CliTests.test_tc13_validates_blank_keyword_before_opening_missing_file) ... ok
+test_tc14_treats_interactive_eof_as_blank (test_core_v02.CliTests.test_tc14_treats_interactive_eof_as_blank) ... ok
+test_tc15_reports_missing_file (test_core_v02.CliTests.test_tc15_reports_missing_file) ... ok
+test_tc16_reports_missing_csv_header_column (test_core_v02.CliTests.test_tc16_reports_missing_csv_header_column) ... ok
+test_tc17_reports_invalid_utf8 (test_core_v02.CliTests.test_tc17_reports_invalid_utf8) ... ok
+test_tc18_reports_unreadable_path (test_core_v02.CliTests.test_tc18_reports_unreadable_path) ... ok
+test_tc19_accepts_custom_csv_path_and_displays_source_text (test_core_v02.CliTests.test_tc19_accepts_custom_csv_path_and_displays_source_text) ... ok
+test_tc06_reads_bom_quoted_names_and_reordered_columns (test_core_v02.CsvLoadTests.test_tc06_reads_bom_quoted_names_and_reordered_columns) ... ok
+test_tc07_loads_header_only_file_as_empty_list (test_core_v02.CsvLoadTests.test_tc07_loads_header_only_file_as_empty_list) ... ok
+test_tc08_rejects_missing_or_repeated_required_headers (test_core_v02.CsvLoadTests.test_tc08_rejects_missing_or_repeated_required_headers) ... ok
+test_tc09_rejects_wrong_row_width_and_blank_required_fields (test_core_v02.CsvLoadTests.test_tc09_rejects_wrong_row_width_and_blank_required_fields) ... ok
+test_tc10_reports_malformed_csv_quotes (test_core_v02.CsvLoadTests.test_tc10_reports_malformed_csv_quotes) ... ok
+test_tc01_preserves_order_and_duplicates (test_core_v02.SearchTests.test_tc01_preserves_order_and_duplicates) ... ok
+test_tc02_normalizes_both_inputs_and_preserves_display_text (test_core_v02.SearchTests.test_tc02_normalizes_both_inputs_and_preserves_display_text) ... ok
+test_tc03_matches_contiguous_text_in_dish_name_only (test_core_v02.SearchTests.test_tc03_matches_contiguous_text_in_dish_name_only) ... ok
+test_tc04_searches_empty_dataset (test_core_v02.SearchTests.test_tc04_searches_empty_dataset) ... ok
+test_tc05_rejects_blank_keyword_with_or_without_data (test_core_v02.SearchTests.test_tc05_rejects_blank_keyword_with_or_without_data) ... ok
+test_cli_accepts_interactive_keyword_and_reports_no_match (test_prototype.CsvAndCliTests.test_cli_accepts_interactive_keyword_and_reports_no_match) ... ok
+test_cli_prints_dish_and_store_for_positional_keyword (test_prototype.CsvAndCliTests.test_cli_prints_dish_and_store_for_positional_keyword) ... ok
+test_cli_rejects_blank_keyword_before_reading_data (test_prototype.CsvAndCliTests.test_cli_rejects_blank_keyword_before_reading_data) ... ok
+test_cli_reports_invalid_csv (test_prototype.CsvAndCliTests.test_cli_reports_invalid_csv) ... ok
+test_cli_reports_invalid_utf8 (test_prototype.CsvAndCliTests.test_cli_reports_invalid_utf8) ... ok
+test_cli_reports_missing_data (test_prototype.CsvAndCliTests.test_cli_reports_missing_data) ... ok
+test_csv_reads_bom_and_quoted_names_and_trims_unneeded_spaces (test_prototype.CsvAndCliTests.test_csv_reads_bom_and_quoted_names_and_trims_unneeded_spaces) ... ok
+test_csv_rejects_empty_fields_and_extra_cells (test_prototype.CsvAndCliTests.test_csv_rejects_empty_fields_and_extra_cells) ... ok
+test_csv_rejects_missing_or_duplicate_required_columns (test_prototype.CsvAndCliTests.test_csv_rejects_missing_or_duplicate_required_columns) ... ok
+test_header_only_csv_loads_as_empty_list (test_prototype.CsvAndCliTests.test_header_only_csv_loads_as_empty_list) ... ok
+test_empty_or_whitespace_keyword_is_rejected (test_prototype.SearchTests.test_empty_or_whitespace_keyword_is_rejected) ... ok
+test_partial_keyword_matches_multiple_dishes_in_source_order (test_prototype.SearchTests.test_partial_keyword_matches_multiple_dishes_in_source_order) ... ok
+test_store_name_alone_is_not_a_match (test_prototype.SearchTests.test_store_name_alone_is_not_a_match) ... ok
+test_unmatched_keyword_returns_empty_list (test_prototype.SearchTests.test_unmatched_keyword_returns_empty_list) ... ok
+test_width_case_and_surrounding_whitespace_are_normalized (test_prototype.SearchTests.test_width_case_and_surrounding_whitespace_are_normalized) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 2.413s
+
+OK
+結束碼 0
+
+三、V0.2 隨附資料試跑
+$ python -B -X utf8 main.py 雞腿
+找到 3 筆餐點：
+學生餐廳｜滷雞腿飯
+校外便當店｜香酥雞腿便當
+義大利麵餐廳｜ＢＢＱ 雞腿義大利麵
+
+結束碼 0
+
+四、V0.2 根目錄 CSV 試跑
+$ python -B -X utf8 main.py --data ../stores_and_dishes.csv 雞腿
+找到 3 筆餐點：
+虎尾阿嬤便當｜招牌酥炸雞腿飯
+老街排骨大王｜古早味滷雞腿便當
+池上木片便當｜香酥大雞腿飯
+
+結束碼 0
+
+五、測試敏感度檢查（暫存副本移除 NFKC，預期 TC02 斷言失敗）
+$ python -B -X utf8 -m unittest -v test_core_v02.SearchTests.test_tc02_normalizes_both_inputs_and_preserves_display_text
+
+test_tc02_normalizes_both_inputs_and_preserves_display_text (test_core_v02.SearchTests.test_tc02_normalizes_both_inputs_and_preserves_display_text) ... FAIL
+
+======================================================================
+FAIL: test_tc02_normalizes_both_inputs_and_preserves_display_text (test_core_v02.SearchTests.test_tc02_normalizes_both_inputs_and_preserves_display_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<暫存目錄>\test_core_v02.py", line 37, in test_tc02_normalizes_both_inputs_and_preserves_display_text
+    self.assertEqual(matches, expected)
+AssertionError: Lists differ: [] != [Dish(store_name='餐廳甲', dish_name='ＢＢＱ 雞腿飯[43 chars]肋排')]
+
+Second list contains 2 additional elements.
+First extra element 0:
+Dish(store_name='餐廳甲', dish_name='ＢＢＱ 雞腿飯')
+
+- []
++ [Dish(store_name='餐廳甲', dish_name='ＢＢＱ 雞腿飯'),
++  Dish(store_name='餐廳乙', dish_name='Bbq 豬肋排')]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+結束碼 1
+
+六、正式版本的 TC02 再驗證
+$ python -B -X utf8 -m unittest -v test_core_v02.SearchTests.test_tc02_normalizes_both_inputs_and_preserves_display_text
+
+test_tc02_normalizes_both_inputs_and_preserves_display_text (test_core_v02.SearchTests.test_tc02_normalizes_both_inputs_and_preserves_display_text) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+結束碼 0
+
+附錄｜第 13 週原始測試紀錄
+
+店家與招牌餐點查詢｜餐點關鍵字查詢測試紀錄
+執行日期 2026-12-06（臺灣時間）
+執行環境 Windows，Python 3.11.9
+
+一、自動測試
+$ python -B -X utf8 -m unittest -v test_prototype
+test_cli_accepts_interactive_keyword_and_reports_no_match (test_prototype.CsvAndCliTests.test_cli_accepts_interactive_keyword_and_reports_no_match) ... ok
+test_cli_prints_dish_and_store_for_positional_keyword (test_prototype.CsvAndCliTests.test_cli_prints_dish_and_store_for_positional_keyword) ... ok
+test_cli_rejects_blank_keyword_before_reading_data (test_prototype.CsvAndCliTests.test_cli_rejects_blank_keyword_before_reading_data) ... ok
+test_cli_reports_invalid_csv (test_prototype.CsvAndCliTests.test_cli_reports_invalid_csv) ... ok
+test_cli_reports_invalid_utf8 (test_prototype.CsvAndCliTests.test_cli_reports_invalid_utf8) ... ok
+test_cli_reports_missing_data (test_prototype.CsvAndCliTests.test_cli_reports_missing_data) ... ok
+test_csv_reads_bom_and_quoted_names_and_trims_unneeded_spaces (test_prototype.CsvAndCliTests.test_csv_reads_bom_and_quoted_names_and_trims_unneeded_spaces) ... ok
+test_csv_rejects_empty_fields_and_extra_cells (test_prototype.CsvAndCliTests.test_csv_rejects_empty_fields_and_extra_cells) ... ok
+test_csv_rejects_missing_or_duplicate_required_columns (test_prototype.CsvAndCliTests.test_csv_rejects_missing_or_duplicate_required_columns) ... ok
+test_header_only_csv_loads_as_empty_list (test_prototype.CsvAndCliTests.test_header_only_csv_loads_as_empty_list) ... ok
+test_empty_or_whitespace_keyword_is_rejected (test_prototype.SearchTests.test_empty_or_whitespace_keyword_is_rejected) ... ok
+test_partial_keyword_matches_multiple_dishes_in_source_order (test_prototype.SearchTests.test_partial_keyword_matches_multiple_dishes_in_source_order) ... ok
+test_store_name_alone_is_not_a_match (test_prototype.SearchTests.test_store_name_alone_is_not_a_match) ... ok
+test_unmatched_keyword_returns_empty_list (test_prototype.SearchTests.test_unmatched_keyword_returns_empty_list) ... ok
+test_width_case_and_surrounding_whitespace_are_normalized (test_prototype.SearchTests.test_width_case_and_surrounding_whitespace_are_normalized) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.006s
+
+OK
+結束碼 0
+
+二、命令列試跑（隨附 sample_data.csv）
+
+命中多筆，從上一層目錄執行
+$ python -X utf8 '.\02_餐點關鍵字查詢\prototype.py' 雞腿
+找到 3 筆餐點：
+學生餐廳｜滷雞腿飯
+校外便當店｜香酥雞腿便當
+義大利麵餐廳｜ＢＢＱ 雞腿義大利麵
+結束碼 0｜通過
+
+英文大小寫與全半形
+$ python -X utf8 prototype.py bbq
+找到 1 筆餐點：
+義大利麵餐廳｜ＢＢＱ 雞腿義大利麵
+結束碼 0｜通過
+
+互動輸入，查無結果
+$ python -X utf8 prototype.py
+輸入 草莓蛋糕
+請輸入餐點關鍵字：查無符合的餐點。
+結束碼 0｜通過
+
+空白輸入
+$ python -X utf8 prototype.py '　'
+標準錯誤輸出
+請輸入餐點關鍵字，不能留白。
+結束碼 2｜通過

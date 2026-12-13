@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-from prototype import Dish, load_dishes, search_dishes
+from prototype_v01.prototype import Dish, load_dishes, search_dishes
 
 
 class SearchTests(unittest.TestCase):
@@ -50,7 +50,7 @@ class CsvAndCliTests(unittest.TestCase):
         self.csv_path.write_text(content, encoding=encoding)
 
     def run_cli(self, *arguments, input_text=None):
-        script = Path(__file__).resolve().with_name("prototype.py")
+        script = Path(__file__).resolve().parents[1] / "prototype_v01" / "prototype.py"
         return subprocess.run(
             [sys.executable, os.fspath(script), "--data", os.fspath(self.csv_path), *arguments],
             input=input_text,

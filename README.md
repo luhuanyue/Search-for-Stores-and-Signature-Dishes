@@ -28,14 +28,14 @@
 
 ```powershell
 cd '02_餐點關鍵字查詢'
-python -X utf8 prototype.py
-python -X utf8 prototype.py 雞腿
+python -X utf8 -m core_v02
+python -X utf8 -m core_v02 雞腿
 ```
 
-程式預設讀取與 `prototype.py` 同一資料夾的 `sample_data.csv`。也可用 `--data` 指定其他同格式的資料檔。
+V0.2 預設讀取 `core_v02/sample_data.csv`。也可用 `--data` 指定其他同格式的資料檔。
 
 ```powershell
-python -X utf8 prototype.py --data 'sample_data.csv' 雞腿
+python -X utf8 -m core_v02 --data '../stores_and_dishes.csv' 雞腿
 ```
 
 ## 五、執行範例
@@ -52,10 +52,10 @@ python -X utf8 prototype.py --data 'sample_data.csv' 雞腿
 ## 六、測試方式
 
 ```powershell
-python -B -X utf8 -m unittest -v test_prototype
+python -B -X utf8 -m unittest discover -s tests -v
 ```
 
-測試涵蓋部分字串比對、結果順序、大小寫與全半形、無結果、空白輸入、CSV 讀取、資料錯誤和命令列輸出。實際執行紀錄見 [test_results.txt](02_餐點關鍵字查詢/test_results.txt)。
+測試涵蓋部分字串比對、結果順序、大小寫與全半形、無結果、空白輸入、CSV 讀取、資料錯誤和命令列輸出。實際執行紀錄見 [test_results.txt](02_餐點關鍵字查詢/tests/test_results.txt)。
 
 ## 七、限制與資料維護
 
@@ -65,6 +65,7 @@ python -B -X utf8 -m unittest -v test_prototype
 
 ## 八、繳交文件
 
-- [需求分析](02_餐點關鍵字查詢/requirements_analysis.pdf) 說明功能範圍、資料規格和驗收案例。
-- [學習單](02_餐點關鍵字查詢/worksheet.pdf) 記錄實作流程、測試觀察和學習重點。
-- [AI 使用紀錄](02_餐點關鍵字查詢/ai_usage.md) 記錄參考來源、採納或調整的建議和驗證方式。
+- [第 14 週繳交清單](02_餐點關鍵字查詢/README.md) 包含原型、核心模組、設計圖與測試。
+- [需求分析](02_餐點關鍵字查詢/docs/requirements_analysis.pdf) 說明功能範圍、資料規格和驗收案例。
+- [學習單](02_餐點關鍵字查詢/docs/worksheet.pdf) 記錄實作流程、測試觀察和學習重點。
+- [分工與 AI 使用紀錄](02_餐點關鍵字查詢/docs/teamwork.md) 記錄參考來源、採納或調整的建議和驗證方式。

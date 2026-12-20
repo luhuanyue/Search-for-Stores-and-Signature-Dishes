@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>店家與招牌餐點查詢</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#faf8f1;color:#163f36;font:17px/1.6 "Microsoft JhengHei UI",sans-serif}
+main {max-width:780px;margin:6vh auto;padding:0 16px}
+header {background:#155747;color:white;padding:clamp(20px,5vw,42px);border-radius:24px;position:relative}
+svg {position:absolute;right:6%;top:12%;width:20%;max-width:108px}
+h1 {font-size:clamp(22px,5vw,40px);margin:8px 0 24px}
+label {color:#ffda93;letter-spacing:.12em;font-weight:bold;font-size:14px}
+form {display:flex;gap:8px}
+input,button {font:inherit;border:none;border-radius:10px;padding:12px}
+input {flex:1;min-width:0}
+button {background:#ffcc76;color:#243e30;font-weight:bold;cursor:pointer;padding-inline:1.3em}
+button:hover {background:#ffe1a9}
+:focus-visible {outline:3px solid #ef8548;outline-offset:3px}
+nav {display:flex;gap:16px;margin-top:16px;font-size:15px}
+a {color:inherit;text-underline-offset:4px}
+nav a:last-child {margin-left:auto}
+p {margin:28px 4px 14px;font-weight:bold;overflow-wrap:anywhere}
+ol {margin:0;padding:0;list-style:none;counter-reset:row}
+li {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 18px;background:white;
+    padding:20px;margin-bottom:10px;border:1px solid #e4e3d9;border-radius:14px;overflow-wrap:anywhere}
+li::before {counter-increment:row;content:counter(row,decimal-leading-zero);color:#467264;background:#edf6ef;
+    font:bold 15px monospace;padding:10px;border-radius:50%}
+strong {font-size:20px}
+span {color:#50645d}
+@media(max-width:560px){li {grid-template-columns:auto 1fr}li::before{grid-row:span 2}span{font-size:15px}}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#ffda93" stroke-width="4" stroke-linecap="round">
+<path d="M35 37Q25 29 35 20T35 4M53 37Q43 29 53 20T53 4M70 44L110 5M83 44L118 17"/>
+<path d="M9 48H109Q100 86 59 86T9 48" fill="#ffda93"/>
+<path d="M40 93H78"/><path d="M20 58H98" stroke="#155747"/>
+</svg>
+<label for="q">店家與招牌餐點查詢</label>
+<h1>今天想吃什麼？</h1>
+<form action="/" method="get">
+<input id="q" name="q" type="search" placeholder="輸入餐點關鍵字" value="$keyword" autofocus>
+<button>查詢</button>
+</form>
+<nav aria-label="範例查詢與清除"><a href="/?q=雞腿">雞腿</a><a href="/?q=麵">麵</a>
+<a href="/?q=BBQ">BBQ</a><a href="/">清除</a></nav>
+</header>
+<p role="status">$message</p>
+<ol>$results</ol>
+</main>
+</html>

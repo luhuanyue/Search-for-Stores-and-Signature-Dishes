@@ -69,3 +69,11 @@ python -B -X utf8 -m unittest discover -s tests -v
 - [需求分析](02_餐點關鍵字查詢/docs/requirements_analysis.pdf) 說明功能範圍、資料規格和驗收案例。
 - [學習單](02_餐點關鍵字查詢/docs/worksheet.pdf) 記錄實作流程、測試觀察和學習重點。
 - [分工與 AI 使用紀錄](02_餐點關鍵字查詢/docs/teamwork.md) 記錄參考來源、採納或調整的建議和驗證方式。
+
+## 九、第 16 週整合應用
+
+從專案根目錄執行 `python -X utf8 app.py`，選 1 查詢、選 2 管理。兩者共用根目錄的 CSV，管理操作會寫入檔案。原 01 選單單獨啟動時仍使用自己的資料檔。
+
+[五項課堂任務與示範步驟](WEEK16.md) 包含系統架構圖、模組介面表、安全示範副本的建立方式、測試結果與 AI 協作除錯紀錄。
+
+**[整合桌面版](desktop_app.py)**　從根目錄執行 `python -X utf8 desktop_app.py`。按 Enter 查詢、Esc 顯示全部，選取餐點可修改或刪除。與整合命令列版共用根目錄 CSV，亦可用 `--csv` 指定示範副本。
